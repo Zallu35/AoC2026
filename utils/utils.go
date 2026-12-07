@@ -6,10 +6,10 @@ import (
 	"os"
 )
 
-func GetInputDataAsStrings(path string) []string {
+func GetInputDataAsStrings(path string) ([]string, error) {
 	file, err := os.Open(path)
 	if err != nil {
-		fmt.Printf("Error reading data: %v", err)
+		return nil, fmt.Errorf("GetInputDataAsStrings file open error: %v", err)
 	}
 	defer file.Close()
 
@@ -19,5 +19,8 @@ func GetInputDataAsStrings(path string) []string {
 		line := scanner.Text()
 		output = append(output, line)
 	}
-	return output
+	if err := scanner.Err(); err != nil {
+		return nil, fmt.Errorf("GetInputDataAsStrings scanner error: %v", err)
+	}
+	return output, nil
 }
