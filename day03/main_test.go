@@ -1,0 +1,23 @@
+package main
+
+import (
+	"testing"
+)
+
+func TestStepOne(t *testing.T) {
+	files := []string{"example01", "example02", "example03", "example04"}
+	outputs := []int{}
+	expected := []int{1, 2, 5, 30}
+	for _, file := range files {
+		numSquares, err := StepOne("../inputs/day03/day03_" + file)
+		if err != nil {
+			t.Fatalf("Unexpected error: %v", err)
+		}
+		outputs = append(outputs, numSquares)
+	}
+	for i, result := range outputs {
+		if result != expected[i] {
+			t.Errorf("Incorrect count! Expected: %v. Got %v.\n", expected[i], result)
+		}
+	}
+}

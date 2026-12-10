@@ -3,7 +3,7 @@ package main
 import "testing"
 
 func TestStepOne(t *testing.T) {
-	out, err := StepOne("../inputs/day02_example_data")
+	out, err := StepOne("../inputs/day02/day02_example_data")
 	if err != nil {
 		t.Fatalf("Error in step one: %v", err)
 	}
@@ -13,7 +13,7 @@ func TestStepOne(t *testing.T) {
 }
 
 func TestStepTwo(t *testing.T) {
-	out, err := StepTwo("../inputs/day02_example_set_two")
+	out, err := StepTwo("../inputs/day02/day02_example_set_two")
 	if err != nil {
 		t.Fatalf("Error in step two: %v", err)
 	}
