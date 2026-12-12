@@ -1,0 +1,5 @@
+The solution I came up with is unlikely to be the most elegant solution, and it's certainly not fast with all the nested loops, but it gets the job done.
+If I were to rewrite this I would try to reduce the duplicity of the two functions, which goes for the prior two days as well. I load the file twice instead of loading it once and passing the
+loaded data to the functions. I recreate the coordinate map in each function, which I may also be able to do once. Those changes came to me after I learned what the second problem was and I decided
+to just implement them moving forward rather than redoing some of the step one code and the step one tests. I did add comments to this code to remember what each loop was supposed to accomplish
+among other things and I think I'll be trying to do that a lot more moving forward.
