@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/Zallu35/AoC2026/utils"
 )
@@ -14,6 +15,13 @@ func main() {
 	}
 	instCount := stepOne(inputData)
 	fmt.Printf("Sum of shortest instructions: %v\n", instCount)
+
+	var longBarcode strings.Builder //step two needs all our input data to be merged into one long barcode. strings.Builder is the more efficient way to accomplish this.
+	for _, barcode := range inputData {
+		longBarcode.WriteString(barcode)
+	}
+	stepTwoCount := stepOne([]string{longBarcode.String()})
+	fmt.Printf("LongBarcode shortest length: %v\n", stepTwoCount)
 }
 
 func stepOne(inputData []string) int {
