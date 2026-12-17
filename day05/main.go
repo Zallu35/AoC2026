@@ -46,21 +46,21 @@ func findAllNums(commands []string) ([]int, error) {
 	numList := []int{}
 	for _, command1 := range commands { //I loop through each command and set my display (variable "value") to 0
 		value := "0"
-		value, err := applyCommand(command1, value) //apply the command I'm on and loop again
+		value2, err := applyCommand(command1, value) //apply the command I'm on and loop again
 		if err != nil {
 			return []int{}, fmt.Errorf("Error finding all nums: %v", err)
 		}
 		for _, command2 := range commands {
-			value, err = applyCommand(command2, value) //apply each command to the output of my first command and loop again
+			value3, err := applyCommand(command2, value2) //apply each command to the output of my first command and loop again
 			if err != nil {
 				return []int{}, fmt.Errorf("Error finding all nums: %v", err)
 			}
 			for _, command3 := range commands {
-				value, err = applyCommand(command3, value) //task is limited to 3 operations, hence 3 loops
+				value4, err := applyCommand(command3, value3) //task is limited to 3 operations, hence 3 loops
 				if err != nil {
 					return []int{}, fmt.Errorf("Error finding all nums: %v", err)
 				}
-				intVal, err := strconv.Atoi(value) //ultimately I do need do add all my outputs so I'm changing to ints here
+				intVal, err := strconv.Atoi(value4) //ultimately I do need do add all my outputs so I'm changing to ints here
 				if err != nil {
 					return []int{}, fmt.Errorf("Error finding all nums: %v", err)
 				}
