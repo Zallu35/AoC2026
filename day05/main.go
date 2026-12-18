@@ -22,6 +22,12 @@ func main() {
 	}
 	fmt.Printf("Step One output: %v\n", sumOfButtonPresses)
 
+	sumOfFourDigitOutputs, err := stepTwo(inputData)
+	if err != nil {
+		fmt.Printf("Error with step two: %v\n", err)
+		return
+	}
+	fmt.Printf("Step Two output: %v\n", sumOfFourDigitOutputs)
 }
 
 func stepOne(inputData []string) (int, error) {
@@ -38,6 +44,41 @@ func stepOne(inputData []string) (int, error) {
 	total := 0
 	for _, num := range numList {
 		total += num
+	}
+	return total, nil
+}
+
+func stepTwo(inputData []string) (int, error) {
+	buttons := strings.Split(inputData[0], " ") //splitting the input into separate strings for later logic
+	for i, button := range buttons {            //removing the leading and trailing brackets on each command to make later logic simpler
+		buttons[i] = button[1 : len(button)-1]
+	}
+	numList := []string{"0"}            //all paths start with 0
+	for i := 0; i < len(numList); i++ { //looping this way instead of using range allows adding to the slice within the loop
+		for _, command := range buttons { //apply each command to every value we've found
+			output, err := applyCommand(command, numList[i])
+			if err != nil {
+				return 0, fmt.Errorf("Error applying command: %v", err)
+			}
+			intOut, err := strconv.Atoi(output)
+			if err != nil {
+				return 0, fmt.Errorf("Error converting command output to int: %v", err)
+			}
+			if intOut > 9999 { //anything with more than 4 digits gets ignored
+				continue
+			}
+			if !slices.Contains(numList, output) { //if the value isn't already in our slice we add it to the slice
+				numList = append(numList, output)
+			}
+		}
+	}
+	total := 0
+	for _, num := range numList { //the list now has every number possible to obtain with the given instructions that has 4 or fewer digits so we sum them
+		intNum, err := strconv.Atoi(num)
+		if err != nil {
+			return 0, fmt.Errorf("Error converting to int: %v", err)
+		}
+		total += intNum
 	}
 	return total, nil
 }

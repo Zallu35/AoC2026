@@ -53,3 +53,17 @@ func TestApplyCommand(t *testing.T) {
 		}
 	}
 }
+
+func TestStepTwo(t *testing.T) {
+	exampleData, err := utils.GetInputDataAsStrings("../inputs/day05/exampleData01")
+	if err != nil {
+		t.Fatalf("Error reading file: %v", err)
+	}
+	outVal, err := stepTwo(exampleData)
+	if err != nil {
+		t.Fatalf("Error with stepTwo: %v", err)
+	}
+	if outVal != 35332647 {
+		t.Errorf("Incorrect step two output! Expected: 35332647. Got: %v", outVal)
+	}
+}
