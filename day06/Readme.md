@@ -1,0 +1,7 @@
+Initial thoughts about the problem: Length of sides must be odd in order to have only one central number, uncertain if this is significant though. Could maybe try to
+  identify the center of one edge and move up from there? The connections are not ordered though so how do I ID the correct path? Corners have 2 links, edges have 3 links
+  everything else will have 4. I could probably build just one corner of the square instead of the entire thing, the opposite corner of the square I'd make would be the 
+  center of the larger square. If I find the length of one edge I know my boundry, I think I still have to link the entire quarter square though. I wonder if this will
+  make solving the second part harder though. Thinnking about making some kind of helper function to find adjacent lights or something, I can count a chain of lights
+  to a certain length and look for matches in the links for that position. Wait or maybe I don't even have to build the entire quarter square. I define one edge and find
+  the center point. One light is not on that edge so that's moving in the direction of the center. I find the next central direction light by looking at the links of the links on the new light I'm looking at and figure out which one doesn't have a link on the edge. I can also record the links of the edge linked lights to have a new "edge" to look for. That's building the smallest amount of the square while finding the central point I believe.
