@@ -5,3 +5,11 @@ Initial thoughts about the problem: Length of sides must be odd in order to have
   make solving the second part harder though. Thinnking about making some kind of helper function to find adjacent lights or something, I can count a chain of lights
   to a certain length and look for matches in the links for that position. Wait or maybe I don't even have to build the entire quarter square. I define one edge and find
   the center point. One light is not on that edge so that's moving in the direction of the center. I find the next central direction light by looking at the links of the links on the new light I'm looking at and figure out which one doesn't have a link on the edge. I can also record the links of the edge linked lights to have a new "edge" to look for. That's building the smallest amount of the square while finding the central point I believe.
+
+Looking at step two of this problem has me considering changing my map to use a struct instead of a slice so I can store coordinates in it. I don't see a way to complete
+  this without buildling the entire grid. Technically I could hard code a stop into a loop for my specific variable but I have been building these in such a way that they 
+  could work with any input data set because it seems like better practice. My goal with step one was to try to build as little of the grid as possible to try to be more
+  efficient but that isn't going to translate super well in this case I don't think. I could make the input values and the target coordinate constants that get passed
+  to step two as arguments, and then code in a hard stop to maybe not build the entire grid, but I'm not sure how much that'll actually save me, or if not building the
+  grid completely is actually beneficial. I might be able to reuse my find center logic here, or maybe this time I'll have step two build off step one in main and refactor
+  step one a little bit to fill in some of the coordinate data if it can. Otherwise I'm rerunning my input parsing and map building code which I've been looking to avoid.

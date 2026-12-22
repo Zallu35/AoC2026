@@ -4,10 +4,18 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+
+	"github.com/Zallu35/AoC2026/utils"
 )
 
 func main() {
-	fmt.Println("main func placeholder!")
+	inputData, err := utils.GetInputDataAsStrings("./inputs/day06/inputData")
+	if err != nil {
+		fmt.Printf("Error reading inputData file: %v\n", err)
+		return
+	}
+	stepOneOut := stepOne(inputData)
+	fmt.Printf("Step one output: %v\n", stepOneOut)
 }
 
 func stepOne(inputData []string) string {
@@ -56,6 +64,7 @@ func parseInputData(inputData []string) map[string][]string {
 	}
 	return lightLinks
 }
+
 func findCenterLight(lightMap map[string][]string, edge []string, currentLight string, remainingLen int) string {
 	if remainingLen <= 0 { //exit condition, when the remaining distance to travel is 0 we've reached the center light
 		return currentLight
