@@ -13,3 +13,6 @@ Looking at step two of this problem has me considering changing my map to use a 
   to step two as arguments, and then code in a hard stop to maybe not build the entire grid, but I'm not sure how much that'll actually save me, or if not building the
   grid completely is actually beneficial. I might be able to reuse my find center logic here, or maybe this time I'll have step two build off step one in main and refactor
   step one a little bit to fill in some of the coordinate data if it can. Otherwise I'm rerunning my input parsing and map building code which I've been looking to avoid.
+
+Came up with a new plan, going to define the given coordinates as constants, make all 4 edges, use the given coordinates to identify which edge is on which side and then
+  work backwards from the light ID I need to find the coordinates for to two edges and use those distances to define the coordinates.
