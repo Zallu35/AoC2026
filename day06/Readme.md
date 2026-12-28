@@ -24,3 +24,10 @@ Noticed a problem with new plan... The input size gives me a 41x41 grid and all 
   and now I have to add more to it. Back to the drawing board with ways to calculate the position shift, hopefully I can do it without building the entire grid as that's
   been my objective the whole time, to solve these puzzles without building the entire grid. Maybe I can use my move to edge function to ID my axis zeros, that sounds 
   like it should work.
+
+After attempting to make more progress on the logic for orienting the edges and finding the x and y shift values I've decided to pause working on this code. Spending my 
+  currently limited time coming back to the same problem just to find another wall or reason my idea isn't going to work has become discouraging enough that I need to
+  take a break from the problem and work on something else for a while. Part one still works, including the helper function I made to reuse the edge building code, 
+  though I forgot to make a test for it. I didn't make tests for the other two helper functions either so I'll have to do that when I return to the problem provided I 
+  don't scrap all of part 2 and start over. Currently day06 won't compile because of a bunch of unused variables but I did test step one after making the edge building
+  helper so I know that works.

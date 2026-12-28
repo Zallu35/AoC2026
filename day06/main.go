@@ -143,21 +143,55 @@ func stepTwo(InputData []string) (int, int) {
 	topIndex := 5
 	foundX := false //using these to exit the loop
 	foundY := false
+	linkForDirAOne, linkForDirBOne, dirAOneLinks, dirBOneLinks := createInitialSeekingValues(lightLinks, lightLinks["1"])
+	linkForDirATwo, linkForDirBTwo, dirATwoLinks, dirBTwoLinks := createInitialSeekingValues(lightLinks, lightLinks["2"])
+	linkForDirAThree, linkForDirBThree, dirAThreeLinks, dirBThreeLinks := createInitialSeekingValues(lightLinks, lightLinks["3"])
+	distAOne, valAOne := findDistToEdge(lightLinks, dirAOneLinks, linkForDirAOne, 1)
+	distBOne, valBOne := findDistToEdge(lightLinks, dirBOneLinks, linkForDirBOne, 1)
+	distATwo, valATwo := findDistToEdge(lightLinks, dirATwoLinks, linkForDirATwo, 1)
+	distBTwo, valBTwo := findDistToEdge(lightLinks, dirBTwoLinks, linkForDirBTwo, 1)
+	distAThree, valAThree := findDistToEdge(lightLinks, dirAThreeLinks, linkForDirAThree, 1)
+	distBThree, valBThree := findDistToEdge(lightLinks, dirBThreeLinks, linkForDirBThree, 1)
+	edgeDistMap := map[string]int{}
+	lightLoop := []string{valAOne, valBOne, valATwo, valBTwo, valAThree, valBThree}
+	edgeGroup02, edgeGroup13 := []string{}, []string{}
+	for i, edge := range edges {
+		for _, light := range lightLoop {
+			if slices.Contains(edge, light) {
+				edgeDistMap[light] = i
+			}
+		}
+	}
+	shift := 0
+	for light, groupID := range edgeDistMap {
+		if groupID == 0 || groupID == 2 {
+			edgeGroup02 = append(edgeGroup02, light)
+		} else {
+			edgeGroup13 = append(edgeGroup13, light)
+		}
+	}
+
 	for { //loop until the x and y axis are found
 		if foundX && foundY { //exit once edges defined
 			break
 		}
-		for i, edge := range edges {
-			checkX := findCenterLight(lightLinks, edge, edge[GivenXCoordinateOne-1], GivenYCoordinateOne)
-			if checkX == "1" {
-				foundX = true
-				bottomIndex = i
+		group02relativeDistances := []int{}
+		for i, light := range edgeGroup02 {
+			if slices.Contains(edges[0], light) {
+				group02relativeDistances = append(group02relativeDistances)
 			}
-			checkY := findCenterLight(lightLinks, edge, edge[GivenYCoordinateOne-1], GivenXCoordinateOne)
-			if checkY == "1" {
-				foundY = true
-				leftIndex = i
-			}
+			/*
+				checkX := findCenterLight(lightLinks, edge, edge[GivenXCoordinateOne-1], GivenYCoordinateOne)
+				if checkX == "1" {
+					foundX = true
+					bottomIndex = i
+				}
+				checkY := findCenterLight(lightLinks, edge, edge[GivenYCoordinateOne-1], GivenXCoordinateOne)
+				if checkY == "1" {
+					foundY = true
+					leftIndex = i
+				}
+			*/
 		}
 		if !foundX || !foundY { //if none of the edges give me the coordinate then I've oriented them backwards and need to flip all 4 and try again
 			slices.Reverse(edge0)
@@ -203,23 +237,8 @@ func stepTwo(InputData []string) (int, int) {
 		}
 	}
 	xCoord, yCoord := 0, 0
-	linkForDirOne := startingLinks[0]
-	linkForDirTwo := startingLinks[1]
-	dirOneLinks := lightLinks[linkForDirOne] //checking for a shared link confirms the two chosen links will not traverse the same axis
-	dirTwoLinks := lightLinks[linkForDirTwo]
-	match := false
-	for _, n := range dirOneLinks {
-		ok := slices.Contains(dirTwoLinks, n)
-		if ok {
-			match = true
-			break
-		}
-	}
-	if !match { //if I don't find a match either of the remaining links will have a match and move on the perpendicular axis
-		linkForDirTwo = startingLinks[2]
-		dirTwoLinks = lightLinks[linkForDirTwo]
-	}
-	distOne, IdOne := findDistToEdge(lightLinks, dirOneLinks, linkForDirOne, 1) //finding distances for each of my links
+	linkForDirOne, linkForDirTwo, dirOneLinks, dirTwoLinks := createInitialSeekingValues(lightLinks, startingLinks)
+	distOne, IdOne := findDistToEdge(lightLinks, dirOneLinks, linkForDirOne, 1)
 	distTwo, IdTwo := findDistToEdge(lightLinks, dirTwoLinks, linkForDirTwo, 1)
 
 	dOneR := slices.Contains(edges[rightIndex], IdOne) //check which edge I hit and define coordinate based on the one that's true
@@ -277,4 +296,24 @@ func findDistToEdge(lightMap map[string][]string, lastLinks []string, currentLig
 		}
 	}
 	return findDistToEdge(lightMap, linksToPass, nextLight, currentDistanceTraveled+1)
+}
+
+func createInitialSeekingValues(lightMap map[string][]string, initialLinks []string) (string, string, []string, []string) {
+	linkForDirOne := initialLinks[0]
+	linkForDirTwo := initialLinks[1]
+	dirOneLinks := lightMap[linkForDirOne] //checking for a shared link confirms the two chosen links will not traverse the same axis
+	dirTwoLinks := lightMap[linkForDirTwo]
+	match := false
+	for _, n := range dirOneLinks {
+		ok := slices.Contains(dirTwoLinks, n)
+		if ok {
+			match = true
+			break
+		}
+	}
+	if !match { //if I don't find a match either of the remaining links will have a match and move on the perpendicular axis
+		linkForDirTwo = initialLinks[2]
+		dirTwoLinks = lightMap[linkForDirTwo]
+	}
+	return linkForDirOne, linkForDirTwo, dirOneLinks, dirTwoLinks
 }
